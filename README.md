@@ -1,9 +1,10 @@
 # Robot Draw Toolkit
 
-For now, I want to draw on a glass bottle. It draws with a Sharpie marker. The toolkit helps to
-generate better Grasshopper files for generating the drawings, and it also helps to generate the
-robot's workflow in RobotStudio. The toolkit is useful because I don't have many references for
-this type of project. It gives me skills or movement references.
+A toolkit for an ABB IRB 120 robot arm that draws with a Sharpie marker on a glass bottle. It has
+two parts: a skill that checks an agent's changes before they reach the robot, and a local MCP
+search tool over papers and manuals on robotic drawing. Together they help me generate better
+Grasshopper files for the drawings and the robot's workflow in RobotStudio, in a field where I
+have few references to start from.
 
 ## What the skill does and when it triggers
 
@@ -64,7 +65,7 @@ mcp_server/fetch_sources.py     downloads the sources into data/papers/
 mcp_server/ingest.py            builds the local index from the files in data/papers/
 mcp_server/sources.csv          the sources: title, authors, year, venue, link, license note
 mcp_server/requirements.txt     pinned dependencies
-.mcp.json                       Claude Code registration (machine-specific paths, see below)
+.mcp.example.json               Claude Code registration template (copy to .mcp.json, see below)
 tests/                          unit tests, search tests and an MCP stdio test
 data/                           local only, not committed: papers, index, model cache
 ```
@@ -129,8 +130,8 @@ tests are skipped until the index exists.
 **Machine-specific:** replace `<REPO_ROOT>` with the absolute path of your clone, using forward
 slashes, for example `C:/Users/you/8-robot-draw-toolkit`. Both paths must be absolute.
 
-**Claude Code** reads `.mcp.json` at the repository root (project scope). The committed file holds
-the author's paths; replace them with yours:
+**Claude Code** reads `.mcp.json` at the repository root (project scope). Copy
+`.mcp.example.json` to `.mcp.json` (it is gitignored) and replace `<REPO_ROOT>` with your path:
 
 ```json
 {
@@ -175,12 +176,12 @@ The skill only reads: it needs `git` and a git repository with the changes to ch
 
 Claude Code.
 
-Yes, it worked: I tested it (`bottle_targets.py`) in Rhino. It is useful because I am doing
+Yes, it worked: I tested it with `bottle_targets.py`, a script from my bottle-drawing project (not in this repository), in Rhino. It is useful because I am doing
 something very specific.
 
 ## Borrowed or adapted
 
-- My HW6 project (`mscd-thesis-orbit`): the semantic search and the index (same embedding model,
+- My HW6 project ([`114-mscd-thesis-orbit`](https://github.com/diegosecor/114-mscd-thesis-orbit)): the semantic search and the index (same embedding model,
   ChromaDB and FastEmbed), adapted in `mcp_server/ingest.py`.
 - The `spec-check` example in the HW8 assignment: the structure of the checker skill (fixed output
   format, "do not fix anything", cite file and line).
